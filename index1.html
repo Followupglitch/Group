@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Gruppen</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:white;
+}
+
+/* Gradient Hintergrund */
+
+.bg1{
+background: linear-gradient(135deg,#ff4e8a,#6a5cff,#00c9a7);
+}
+
+.bg2{
+background: linear-gradient(135deg,#ff9966,#ff5e62,#6a5cff);
+}
+
+/* Container */
+
+.box{
+width:100%;
+}
+
+/* Button */
+
+button{
+
+font-size:50px;
+padding:40px 80px;
+border:none;
+border-radius:30px;
+background:white;
+color:#333;
+box-shadow:0 10px 25px rgba(0,0,0,0.4);
+cursor:pointer;
+
+}
+
+button:active{
+transform:scale(0.95);
+}
+
+/* große Schrift */
+
+.big{
+font-size:80px;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body class="bg1">
+
+<div class="box" id="page1">
+
+<h1 style="font-size:70px;">Gruppenzuteilung</h1>
+
+<button onclick="go()">START</button>
+
+</div>
+
+
+<div class="box" id="page2" style="display:none;">
+
+<div class="big" id="result"></div>
+
+</div>
+
+
+
+<script>
+
+
+let list=[];
+
+/* ausgeglichene Verteilung */
+
+for(let i=0;i<30;i++) list.push(1);
+for(let i=0;i<30;i++) list.push(2);
+for(let i=0;i<30;i++) list.push(3);
+
+
+
+function go(){
+
+if(list.length==0){
+
+document.getElementById("result").innerHTML="Fertig";
+return;
+
+}
+
+let i=Math.floor(Math.random()*list.length);
+
+let n=list[i];
+
+list.splice(i,1);
+
+
+/* Seite wechseln */
+
+document.body.className="bg2";
+
+document.getElementById("page1").style.display="none";
+document.getElementById("page2").style.display="block";
+
+document.getElementById("result").innerHTML="Gruppe "+n;
+
+}
+
+
+</script>
+
+</body>
+</html>
